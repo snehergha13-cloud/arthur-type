@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <!-- windows10.0.19041.0 target is required for the Windows.Media.Ocr /
+         Windows.Graphics.Imaging WinRT projections used as the OCR fallback. -->
+    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- Add <ApplicationIcon>app.ico</ApplicationIcon> here once you have a
+         real .ico file to point at; omitted for now so the project builds
+         out of the box (it falls back to SystemIcons.Application at runtime). -->
+    <AssemblyName>ArthurType</AssemblyName>
+    <RootNamespace>ArthurType</RootNamespace>
+
+    <!-- "Lightweight": framework-dependent by default (needs the .NET 8
+         Desktop Runtime installed, which is a small, common, free download) -
+         a self-contained single-file publish works too but is ~60-100MB
+         heavier. See README for both publish commands. -->
+    <SelfContained>false</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Native ONNX Runtime GenAI inference for Arthur - no browser/WASM
+         involved, matches the model export described in README.md. -->
+    <PackageReference Include="Microsoft.ML.OnnxRuntimeGenAI" Version="0.6.*" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- UI Automation client libraries, part of the desktop shared framework -
+         no NuGet package needed, just reference by name. -->
+    <Reference Include="UIAutomationClient" />
+    <Reference Include="UIAutomationTypes" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Ship the re-exported Arthur model alongside the exe; users drop
+         their own converted model files into this folder (see README.md). -->
+    <Content Include="model\**\*" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>
